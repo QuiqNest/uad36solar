@@ -49,10 +49,10 @@ export default function FinalCTA() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="https://quiqnest.com" className="pill-btn primary">
+            <a href="https://quiqnest.com/solar-ready-homes" className="pill-btn primary">
               Run the Power Flip <ArrowRight size={16} />
             </a>
-            <div className="text-[#5A5A60] font-mono text-[12px] tracking-widest">→ quiqnest.com</div>
+            <div className="text-[#5A5A60] font-mono text-[12px] tracking-widest">→ quiqnest.com/solar-ready-homes</div>
           </div>
 
           <div className="mt-16 border-t hairline pt-10 grid md:grid-cols-2 gap-10">

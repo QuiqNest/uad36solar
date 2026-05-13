@@ -17,6 +17,7 @@ const AUDIENCES = [
       'Same cash to close. Lower monthly payment. Higher home value. No appraisal gap.',
     ],
     cta: 'Run the Power Flip on your next home',
+    href: 'https://quiqnest.com/solar-ready-homes',
     bullets: ['Same cash to close', 'Lower monthly payment', 'Higher home value', 'No appraisal gap'],
   },
   {
@@ -29,6 +30,7 @@ const AUDIENCES = [
       'Pre-position your inventory now. Sellers with the wrong solar need a plan before the field hardens.',
     ],
     cta: 'Pre-position your listings',
+    href: 'https://quiqnest.com/solar-ready-homes',
     bullets: ['Win listings in May', 'Defend comps in November', 'Avoid lost commissions', 'Read the field, not the brochure'],
   },
   {
@@ -40,7 +42,8 @@ const AUDIENCES = [
       'FHA Clear-Title Solar clears automated underwriting cleanly. No UCC-1. No lease. Owned from day one.',
       'Build the workflow in May. Win clean pipelines in November.',
     ],
-    cta: 'See the lender brief',
+    cta: 'Get lender updates',
+    href: '#updates',
     bullets: ['Clears AUS cleanly', 'No UCC-1 escalation', 'No lease side letter', 'Owned at funding'],
   },
 ];
@@ -96,7 +99,7 @@ export default function Audiences() {
               {a.body.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <div className="mt-9">
-              <a href="https://quiqnest.com" className="pill-btn primary">
+              <a href={a.href} className="pill-btn primary">
                 {a.cta} <ArrowRight size={16} />
               </a>
             </div>

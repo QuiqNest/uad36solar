@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://uad36solar.com/sitemap-index.xml

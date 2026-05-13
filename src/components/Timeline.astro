@@ -1,0 +1,64 @@
+---
+interface Props {
+  showToday: boolean;
+}
+const { showToday } = Astro.props;
+
+const ALL_ITEMS = [
+  { date: 'Sept 8, 2025', label: 'Limited production begins', kind: 'past' },
+  { date: 'Jan 26, 2026', label: 'Broad production opens', kind: 'past' },
+  { date: 'May 13, 2026', label: 'You are here', kind: 'today' },
+  { date: 'Nov 2, 2026', label: 'Mandate active', kind: 'mandate' },
+  { date: 'May 3, 2027', label: 'UAD 2.6 retired', kind: 'future' },
+];
+
+const items = showToday ? ALL_ITEMS : ALL_ITEMS.filter(t => t.kind !== 'today');
+const cols = items.length;
+---
+<section id="timeline" class="border-t hairline bg-[#08080A]">
+  <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="reveal mb-14">
+      <div class="section-num mb-4">05 / THE ROAD</div>
+      <h2 class="font-display text-white text-[36px] md:text-[56px] max-w-[20ch]">
+        From quiet rollout to mandatory data.
+      </h2>
+    </div>
+
+    <!-- Desktop horizontal -->
+    <div class="hidden md:block relative">
+      <div class="absolute left-0 right-0 top-[22px] h-px bg-[#1A1A1C]"></div>
+      <div class="absolute top-[22px] h-px bg-gradient-to-r from-[#F01111] to-[#EF2B3D]"
+           style="left: 0; width: 50%;"></div>
+      <div class="grid gap-4 relative" style={`grid-template-columns: repeat(${cols}, 1fr);`}>
+        {items.map((t) => (
+          <div class="flex flex-col items-start">
+            <div class={`timeline-dot${t.kind === 'today' ? ' today' : t.kind === 'mandate' ? ' mandate' : ''}`}></div>
+            <div class="font-mono text-[12px] text-[#5A5A60] mt-5 tracking-wider">{t.date}</div>
+            <div class={`mt-2 font-display text-[20px] leading-tight ${t.kind === 'mandate' ? 'text-white' : t.kind === 'today' ? 'text-[#F01111]' : 'text-[#E8E8EA]'}`}>
+              {t.label}
+            </div>
+            {t.kind === 'today' && <div class="eyebrow text-[#F01111] mt-2">Today</div>}
+            {t.kind === 'mandate' && <div class="eyebrow text-[#EF2B3D] mt-2">Hard deadline</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Mobile vertical -->
+    <div class="md:hidden space-y-6">
+      {items.map((t) => (
+        <div class="flex gap-4">
+          <div class="pt-1.5">
+            <div class={`timeline-dot${t.kind === 'today' ? ' today' : t.kind === 'mandate' ? ' mandate' : ''}`}></div>
+          </div>
+          <div>
+            <div class="font-mono text-[12px] text-[#5A5A60] tracking-wider">{t.date}</div>
+            <div class={`mt-1 font-display text-[18px] ${t.kind === 'mandate' ? 'text-white' : t.kind === 'today' ? 'text-[#F01111]' : 'text-[#E8E8EA]'}`}>
+              {t.label}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

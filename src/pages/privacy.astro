@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy | UAD 3.6 Solar"
+  description="Privacy policy for uad36solar.com. We collect only what is necessary and share nothing."
+  canonical="https://uad36solar.com/privacy"
+>
+  <Nav />
+  <main class="max-w-[1200px] mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="max-w-[64ch]">
+      <div class="section-num mb-6">LEGAL</div>
+      <h1 class="font-display text-white text-[44px] md:text-[64px] mb-10">Privacy Policy</h1>
+
+      <div class="space-y-8 text-[#E8E8EA] text-[17px] leading-[1.75]">
+        <p class="text-[#9A9AA0]">Effective date: May 13, 2026</p>
+
+        <section>
+          <h2 class="font-display text-white text-[24px] mb-4">What we collect</h2>
+          <p>
+            The only personal data this site collects is the email address you provide when you sign up for UAD 3.6 mandate updates via the form on the home page. No account is created. No password is stored. No other fields are collected.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-white text-[24px] mb-4">Where it goes</h2>
+          <p>
+            Form submissions are processed and stored by Netlify Forms, a service provided by Netlify, Inc. Netlify's privacy policy governs how they store that data. We access submissions through the Netlify dashboard to send update emails manually or via an email service we configure. We do not sell, share, rent, or otherwise transfer your email address to any third party.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-white text-[24px] mb-4">What we use it for</h2>
+          <p>
+            Your email address is used for one purpose only: to send you factual updates about UAD 3.6 implementation. We send these only when something material moves. We do not send marketing email, promotional content, or third-party offers.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-white text-[24px] mb-4">Analytics</h2>
+          <p>
+            This site uses Plausible Analytics, a privacy-first analytics tool that does not use cookies, does not track individuals across sites, and does not store personally identifiable information. No cookie banner is required. You can read Plausible's data policy at plausible.io.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-white text-[24px] mb-4">Deletion requests</h2>
+          <p>
+            To request deletion of your email address from our records, contact us at <a href="mailto:privacy@quiqnest.com" class="text-[#F01111] underline underline-offset-4">privacy@quiqnest.com</a>. We will remove it within 30 days.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-white text-[24px] mb-4">Changes</h2>
+          <p>
+            If we make material changes to this policy, we will update the effective date above. We will not retroactively reduce your privacy rights.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

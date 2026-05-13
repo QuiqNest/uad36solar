@@ -1,0 +1,26 @@
+---
+import Bolt from './icons/Bolt.astro';
+import ArrowRight from './icons/ArrowRight.astro';
+---
+<div class="sticky top-0 z-40 backdrop-blur-md bg-[#050507]/75 border-b border-[#1A1A1C]">
+  <div class="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <div class="w-7 h-7 rounded-sm bg-[#F01111] flex items-center justify-center">
+        <Bolt size={14} color="#050507" />
+      </div>
+      <div class="leading-none">
+        <div class="text-white font-bold tracking-tight text-[15px]">uad36solar</div>
+        <div class="text-[#5A5A60] text-[10px] tracking-[0.18em] uppercase mt-0.5">a quiqnest property</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[13px] text-[#9A9AA0]">
+      <a href="#categories" class="hover:text-white transition-colors">The three categories</a>
+      <a href="#explainer" class="hover:text-white transition-colors">What is UAD 3.6</a>
+      <a href="#audiences" class="hover:text-white transition-colors">Audiences</a>
+      <a href="#timeline" class="hover:text-white transition-colors">Timeline</a>
+    </nav>
+    <a href="https://quiqnest.com" class="pill-btn primary !py-2.5 !px-4 !text-[13px]">
+      Run the Power Flip <ArrowRight size={14} />
+    </a>
+  </div>
+</div>

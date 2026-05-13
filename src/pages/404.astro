@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="404 Not Found | UAD 3.6 Solar"
+  description="Page not found."
+>
+  <Nav />
+  <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-32 md:py-48 text-center">
+    <div class="section-num mb-6">404</div>
+    <h1 class="font-display text-white text-[64px] md:text-[96px] mb-6">Page not found.</h1>
+    <p class="text-[#9A9AA0] text-lg max-w-[40ch] mx-auto mb-10">
+      The page you are looking for does not exist. It may have moved or been removed.
+    </p>
+    <a href="/" class="pill-btn primary">Back to home</a>
+  </div>
+  <Footer />
+</BaseLayout>

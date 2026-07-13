@@ -4,10 +4,13 @@ interface Props {
 }
 const { showToday } = Astro.props;
 
+const todayDate = new Date();
+const todayFormatted = todayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
 const ALL_ITEMS = [
   { date: 'Sept 8, 2025', label: 'Limited production begins', kind: 'past' },
   { date: 'Jan 26, 2026', label: 'Broad production opens', kind: 'past' },
-  { date: 'May 13, 2026', label: 'You are here', kind: 'today' },
+  { date: todayFormatted, label: 'You are here', kind: 'today' },
   { date: 'Nov 2, 2026', label: 'Mandate active', kind: 'mandate' },
   { date: 'May 3, 2027', label: 'UAD 2.6 retired', kind: 'future' },
 ];

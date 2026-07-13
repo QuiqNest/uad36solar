@@ -11,7 +11,9 @@ import FinalCTA from '../components/FinalCTA.tsx';
 import Footer from '../components/Footer.astro';
 
 const MANDATE = new Date('2026-11-02T00:00:00-05:00');
-const showToday = new Date() < MANDATE;
+const now = new Date();
+const showToday = now < MANDATE;
+const monthsLeft = Math.ceil((MANDATE.getTime() - now.getTime()) / (1000 * 60 * 60 * 24 * 30));
 ---
 
 <BaseLayout>
@@ -25,9 +27,9 @@ const showToday = new Date() < MANDATE;
   <Hero />
   <Categories />
   <Explainer />
-  <Audiences client:visible />
+  <Audiences client:visible monthsLeft={monthsLeft} />
   <WhyOwned />
   <Timeline showToday={showToday} />
-  <FinalCTA client:visible />
+  <FinalCTA client:visible monthsLeft={monthsLeft} />
   <Footer />
 </BaseLayout>

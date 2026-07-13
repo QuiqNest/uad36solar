@@ -26,12 +26,12 @@ const AUDIENCES = [
     headline: 'On November 2, every listing gets sorted by solar type.',
     body: [
       'Listings with leased or UCC-1 financed solar will become harder to comp. Days on market goes up. Listings with owned solar become easier to defend at higher prices.',
-      'Realtors who understand this in May will win listings in November. Realtors who learn it on November 3 will be cleaning up after lost commissions.',
+      'Realtors who understand this now will win listings in November. Realtors who learn it on November 3 will be cleaning up after lost commissions.',
       'Pre-position your inventory now. Sellers with the wrong solar need a plan before the field hardens.',
     ],
     cta: 'Pre-position your listings',
     href: 'https://quiqnest.com/solar-ready-homes',
-    bullets: ['Win listings in May', 'Defend comps in November', 'Avoid lost commissions', 'Read the field, not the brochure'],
+    bullets: ['Win listings today', 'Defend comps in November', 'Avoid lost commissions', 'Read the field, not the brochure'],
   },
   {
     key: 'lenders',
@@ -40,7 +40,7 @@ const AUDIENCES = [
     body: [
       'Loan files with leased or UCC-1 solar will trigger additional documentation, manual review escalation, and risk pricing adjustments.',
       'FHA Clear-Title Solar clears automated underwriting cleanly. No UCC-1. No lease. Owned from day one.',
-      'Build the workflow in May. Win clean pipelines in November.',
+      'Build the workflow now. Win clean pipelines in November.',
     ],
     cta: 'Get lender updates',
     href: '#updates',
@@ -48,7 +48,7 @@ const AUDIENCES = [
   },
 ];
 
-export default function Audiences() {
+export default function Audiences({ monthsLeft }: { monthsLeft: number }) {
   const [active, setActive] = useState('buyers');
   const a = AUDIENCES.find(x => x.key === active)!;
 
@@ -59,7 +59,7 @@ export default function Audiences() {
           <div>
             <div className="section-num mb-4">03 / WHO WINS</div>
             <h2 className="font-display text-white text-[36px] md:text-[56px] max-w-[20ch]">
-              Three audiences. One mandate. Six months left.
+              Three audiences. One mandate. {monthsLeft} months left.
             </h2>
           </div>
           <p className="text-[#9A9AA0] max-w-[40ch] text-[15px] leading-relaxed">

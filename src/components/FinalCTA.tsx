@@ -6,7 +6,7 @@ const ArrowRight = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
-export default function FinalCTA() {
+export default function FinalCTA({ monthsLeft }: { monthsLeft: number }) {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
@@ -42,7 +42,7 @@ export default function FinalCTA() {
         <div className="reveal">
           <div className="section-num mb-6">06 / THE NEXT MOVE</div>
           <h2 className="font-display text-white text-[44px] sm:text-[68px] md:text-[96px] leading-[0.95] max-w-[14ch]">
-            Six months until the rules change.
+            {monthsLeft} months until the rules change.
           </h2>
           <p className="text-[#9A9AA0] text-lg md:text-xl mt-7 max-w-[58ch] leading-relaxed">
             Run the Power Flip on any address. Before the tour. Before the offer. Before November 2.

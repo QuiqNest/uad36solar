@@ -4,8 +4,9 @@ interface Props {
 }
 const { showToday } = Astro.props;
 
-const todayDate = new Date();
-const todayFormatted = todayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+import { todayLabel } from '../lib/countdown';
+
+const todayFormatted = todayLabel();
 
 interface Stop {
   date: string;
@@ -44,7 +45,7 @@ const cols = items.length;
         {items.map((t) => (
           <div class="flex flex-col items-start">
             <div class={`timeline-dot${t.kind === 'today' ? ' today' : t.kind === 'mandate' ? ' mandate' : ''}`}></div>
-            <div class="font-mono text-[12px] text-[#5A5A60] mt-5 tracking-wider">{t.date}</div>
+            <div class="font-mono text-[12px] text-[#5A5A60] mt-5 tracking-wider" data-today-date={t.kind === 'today' ? '' : undefined}>{t.date}</div>
             <div class={`mt-2 font-display text-[20px] leading-tight ${t.kind === 'mandate' ? 'text-white' : t.kind === 'today' ? 'text-[#F01111]' : 'text-[#E8E8EA]'}`}>
               {t.label}
             </div>
@@ -64,7 +65,7 @@ const cols = items.length;
             <div class={`timeline-dot${t.kind === 'today' ? ' today' : t.kind === 'mandate' ? ' mandate' : ''}`}></div>
           </div>
           <div>
-            <div class="font-mono text-[12px] text-[#5A5A60] tracking-wider">{t.date}</div>
+            <div class="font-mono text-[12px] text-[#5A5A60] tracking-wider" data-today-date={t.kind === 'today' ? '' : undefined}>{t.date}</div>
             <div class={`mt-1 font-display text-[18px] ${t.kind === 'mandate' ? 'text-white' : t.kind === 'today' ? 'text-[#F01111]' : 'text-[#E8E8EA]'}`}>
               {t.label}
             </div>
@@ -75,3 +76,13 @@ const cols = items.length;
     </div>
   </div>
 </section>
+
+<script>
+  // Refresh the "You are here" date in the browser so it never shows the build
+  // date. Desktop and mobile layouts each render one of these.
+  import { todayLabel } from '../lib/countdown';
+  const label = todayLabel();
+  document.querySelectorAll('[data-today-date]').forEach((el) => {
+    el.textContent = label;
+  });
+</script>

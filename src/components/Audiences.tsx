@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { countdownLabel } from '../lib/countdown';
+import { useEffect, useState } from 'react';
+import { countdownFrom, countdownLabel } from '../lib/countdown';
 
 const ArrowRight = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -51,6 +51,13 @@ const AUDIENCES = [
 
 export default function Audiences({ monthsLeft, daysLeft }: { monthsLeft: number; daysLeft: number }) {
   const [active, setActive] = useState('buyers');
+  // Build-time value renders the SSR markup; the browser recomputes on mount so
+  // the copy stays correct however long ago the site was last built.
+  const [countdown, setCountdown] = useState(() => countdownLabel(monthsLeft, daysLeft));
+  useEffect(() => {
+    const c = countdownFrom();
+    setCountdown(countdownLabel(c.monthsLeft, c.daysLeft));
+  }, []);
   const a = AUDIENCES.find(x => x.key === active)!;
 
   return (
@@ -60,7 +67,7 @@ export default function Audiences({ monthsLeft, daysLeft }: { monthsLeft: number
           <div>
             <div className="section-num mb-4">03 / WHO WINS</div>
             <h2 className="font-display text-white text-[36px] md:text-[56px] max-w-[20ch]">
-              Three audiences. One mandate. {countdownLabel(monthsLeft, daysLeft)} left.
+              Three audiences. One mandate. {countdown} left.
             </h2>
           </div>
           <p className="text-[#9A9AA0] max-w-[40ch] text-[15px] leading-relaxed">

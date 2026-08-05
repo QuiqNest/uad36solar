@@ -10,11 +10,11 @@ import Timeline from '../components/Timeline.astro';
 import FinalCTA from '../components/FinalCTA.tsx';
 import Footer from '../components/Footer.astro';
 
-const MANDATE = new Date('2026-11-02T00:00:00-05:00');
+import { MANDATE, countdownFrom } from '../lib/countdown';
+
 const now = new Date();
 const showToday = now < MANDATE;
-const daysLeft = Math.max(0, Math.ceil((MANDATE.getTime() - now.getTime()) / 86400000));
-const monthsLeft = Math.max(0, Math.round(daysLeft / 30.44));
+const { daysLeft, monthsLeft } = countdownFrom(now);
 ---
 
 <BaseLayout>

@@ -20,14 +20,28 @@ npm run preview
 
 ## Deploy
 
-Push to the `main` branch of the GitHub repo `uad36solar`. Netlify builds automatically.
+**The GitHub repo is not linked to Netlify. Pushing to `main` does not deploy anything.**
+Every deploy is a manual upload from a machine with the repo checked out:
+
+```bash
+npm run build
+npx netlify deploy --prod --dir=dist
+```
+
+Push to `main` as well, so the source is not stranded on one laptop.
+
+To preview without touching production, drop the `--prod` flag. Netlify returns a
+draft URL that serves the real headers, including the CSP.
 
 Build command: `npm run build`
 Publish directory: `dist`
 
+Once the repo is linked in Site configuration > Build & deploy, pushing to `main`
+will build automatically and this section can go back to saying so.
+
 ## How to update copy
 
-All section copy is in the component files under `src/components/`. Static sections are `.astro` files. Interactive sections are `.tsx` files. Edit the string in the file, push, and Netlify rebuilds.
+All section copy is in the component files under `src/components/`. Static sections are `.astro` files. Interactive sections are `.tsx` files. Edit the string in the file, then build and deploy per the Deploy section above. Pushing alone does not publish.
 
 ## How to change the email notification destination
 

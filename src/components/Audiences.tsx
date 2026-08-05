@@ -37,9 +37,9 @@ const AUDIENCES = [
   {
     key: 'lenders',
     label: 'Lenders',
-    headline: 'Your AUS will flag UCC-1 solar automatically.',
+    headline: 'Your AUS reads UCC-1 solar as structured data.',
     body: [
-      'Loan files with leased or UCC-1 solar will trigger additional documentation, manual review escalation, and risk pricing adjustments.',
+      'Loan files with leased or UCC-1 solar can trigger additional documentation, manual review escalation, and risk pricing adjustments.',
       'FHA Clear-Title Solar clears automated underwriting cleanly. No UCC-1. No lease. Owned from day one.',
       'Build the workflow now. Win clean pipelines in November.',
     ],

@@ -7,9 +7,17 @@ const { showToday } = Astro.props;
 const todayDate = new Date();
 const todayFormatted = todayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-const ALL_ITEMS = [
+interface Stop {
+  date: string;
+  label: string;
+  kind: 'past' | 'today' | 'mandate' | 'future';
+  sub?: string;
+}
+
+const ALL_ITEMS: Stop[] = [
   { date: 'Sept 8, 2025', label: 'Limited production begins', kind: 'past' },
   { date: 'Jan 26, 2026', label: 'Broad production opens', kind: 'past' },
+  { date: 'Aug 6, 2026', label: 'UCDP warnings begin', kind: 'past', sub: 'UAD 2.6 submissions flagged' },
   { date: todayFormatted, label: 'You are here', kind: 'today' },
   { date: 'Nov 2, 2026', label: 'Mandate active', kind: 'mandate' },
   { date: 'May 3, 2027', label: 'UAD 2.6 retired', kind: 'future' },
@@ -31,7 +39,7 @@ const cols = items.length;
     <div class="hidden md:block relative">
       <div class="absolute left-0 right-0 top-[22px] h-px bg-[#1A1A1C]"></div>
       <div class="absolute top-[22px] h-px bg-gradient-to-r from-[#F01111] to-[#EF2B3D]"
-           style="left: 0; width: 50%;"></div>
+           style="left: 0; width: 60%;"></div>
       <div class="grid gap-4 relative" style={`grid-template-columns: repeat(${cols}, 1fr);`}>
         {items.map((t) => (
           <div class="flex flex-col items-start">
@@ -40,6 +48,7 @@ const cols = items.length;
             <div class={`mt-2 font-display text-[20px] leading-tight ${t.kind === 'mandate' ? 'text-white' : t.kind === 'today' ? 'text-[#F01111]' : 'text-[#E8E8EA]'}`}>
               {t.label}
             </div>
+            {t.sub && <div class="eyebrow text-[#5A5A60] mt-2">{t.sub}</div>}
             {t.kind === 'today' && <div class="eyebrow text-[#F01111] mt-2">Today</div>}
             {t.kind === 'mandate' && <div class="eyebrow text-[#EF2B3D] mt-2">Hard deadline</div>}
           </div>
@@ -59,6 +68,7 @@ const cols = items.length;
             <div class={`mt-1 font-display text-[18px] ${t.kind === 'mandate' ? 'text-white' : t.kind === 'today' ? 'text-[#F01111]' : 'text-[#E8E8EA]'}`}>
               {t.label}
             </div>
+            {t.sub && <div class="eyebrow text-[#5A5A60] mt-1.5">{t.sub}</div>}
           </div>
         </div>
       ))}

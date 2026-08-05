@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { countdownLabel } from '../lib/countdown';
 
 const ArrowRight = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -48,7 +49,7 @@ const AUDIENCES = [
   },
 ];
 
-export default function Audiences({ monthsLeft }: { monthsLeft: number }) {
+export default function Audiences({ monthsLeft, daysLeft }: { monthsLeft: number; daysLeft: number }) {
   const [active, setActive] = useState('buyers');
   const a = AUDIENCES.find(x => x.key === active)!;
 
@@ -59,7 +60,7 @@ export default function Audiences({ monthsLeft }: { monthsLeft: number }) {
           <div>
             <div className="section-num mb-4">03 / WHO WINS</div>
             <h2 className="font-display text-white text-[36px] md:text-[56px] max-w-[20ch]">
-              Three audiences. One mandate. {monthsLeft} months left.
+              Three audiences. One mandate. {countdownLabel(monthsLeft, daysLeft)} left.
             </h2>
           </div>
           <p className="text-[#9A9AA0] max-w-[40ch] text-[15px] leading-relaxed">

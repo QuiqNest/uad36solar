@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { countdownFrom, countdownLabel } from '../lib/countdown';
+import { useState } from 'react';
 
 const ArrowRight = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -11,53 +10,67 @@ const AUDIENCES = [
   {
     key: 'buyers',
     label: 'Homebuyers',
-    headline: 'Leased solar never added value to a home. UAD 3.6 makes the zero official.',
+    headline: 'Ask who owns the solar before you make an offer.',
     body: [
-      'Most appraisers quietly assigned leased systems zero value for years. Now it is structured, machine-enforced, and impossible to argue.',
-      'The only solar worth caring about going forward is owned solar. FHA Clear-Title Solar is owned from day one, financed inside your FHA mortgage at purchase.',
-      'Same cash to close. Lower monthly payment. Higher home value. No appraisal gap.',
+      'The appraisal now records whether each solar system is owned, leased or under a power purchase agreement, and whether it carries a financing arrangement. That answer shapes whether the panels can count toward the appraised value.',
+      'Under Fannie Mae policy, leased and PPA panels cannot be included in the appraised value, and panels that secure a separate loan cannot either, unless the documents show they cannot be repossessed. Ask for the purchase receipt, payoff letter, lease or loan documents early, before the appraisal is ordered.',
     ],
-    cta: 'Run the Power Flip on your next home',
+    cta: 'Check a home before the tour',
     href: 'https://quiqnest.com/solar-ready-homes',
-    bullets: ['Same cash to close', 'Lower monthly payment', 'Higher home value', 'No appraisal gap'],
+    bullets: ['Ask who owns the panels', 'Get the lease or loan documents', 'Look for solar filings on title', 'Compare total monthly cost, not just price'],
   },
   {
     key: 'realtors',
     label: 'Realtors',
-    headline: 'On November 2, every listing gets sorted by solar type.',
+    headline: 'Put solar ownership in the listing file.',
     body: [
-      'Listings with leased or UCC-1 financed solar will become harder to comp. Days on market goes up. Listings with owned solar become easier to defend at higher prices.',
-      'Realtors who understand this now will win listings in November. Realtors who learn it on November 3 will be cleaning up after lost commissions.',
-      'Pre-position your inventory now. Sellers with the wrong solar need a plan before the field hardens.',
+      'Appraisers now report the ownership and financing of every renewable energy component. A listing that documents it up front leaves the appraiser and the lender fewer open questions.',
+      'At listing time, collect the purchase receipt or payoff letter, any lease or PPA, and any UCC filing. When the solar is leased or separately financed, tell buyers early how it will be treated, so the appraisal does not surprise anyone.',
     ],
-    cta: 'Pre-position your listings',
+    cta: 'See Solar-Ready Homes™',
     href: 'https://quiqnest.com/solar-ready-homes',
-    bullets: ['Win listings today', 'Defend comps in November', 'Avoid lost commissions', 'Read the field, not the brochure'],
+    bullets: ['Document ownership at listing', 'Disclose leases and solar loans early', 'Price with the appraisal in mind', 'Fewer surprises at underwriting'],
+  },
+  {
+    key: 'appraisers',
+    label: 'Appraisers',
+    headline: 'Report the structure. Support the value with the market.',
+    body: [
+      'The Energy Efficient and Green Features section asks for each component, its ownership and its financing arrangement, any building certifications or efficiency ratings, and your conclusion on the impact to value or marketability.',
+      'Under Fannie Mae policy, any contribution must reflect market reaction, compared in the sales grid, and not a dollar-for-dollar figure from installed cost or projected savings alone. Leased and PPA panels are personal property and stay out of the appraised value.',
+    ],
+    cta: 'Freddie Mac UAD resources',
+    href: 'https://sf.freddiemac.com/tools-learning/uniform-mortgage-data-program/uad',
+    bullets: ['Component, ownership, financing', 'Certifications and efficiency ratings', 'Market-supported adjustments', 'Leased and PPA stay out of value'],
   },
   {
     key: 'lenders',
     label: 'Lenders',
-    headline: 'Your AUS reads UCC-1 solar as structured data.',
+    headline: 'Settle solar ownership before the appraisal is ordered.',
     body: [
-      'Loan files with leased or UCC-1 solar can trigger additional documentation, manual review escalation, and risk pricing adjustments.',
-      'FHA Clear-Title Solar clears automated underwriting cleanly. No UCC-1. No lease. Owned from day one.',
-      'Build the workflow now. Win clean pipelines in November.',
+      'Fannie Mae makes the lender responsible for determining who owns the panels and how they are financed, and for giving the appraiser accurate information. Review the credit report, the title report and any UCC filings, and include solar debt or lease payments in the ratios as the Guide requires.',
+      'If you are a seller operating under the one-time policy exception, UAD 2.6 reports lose collateral representation and warranty relief for value from March 1, 2027, and every new submission must use UAD 3.6 from May 20, 2027.',
     ],
-    cta: 'Get lender updates',
+    cta: 'Get UAD 3.6 updates',
     href: '#updates',
-    bullets: ['Clears AUS cleanly', 'No UCC-1 escalation', 'No lease side letter', 'Owned at funding'],
+    bullets: ['Confirm ownership early', 'Check title and UCC filings', 'Give the appraiser accurate facts', 'Finish the UAD 3.6 transition'],
+  },
+  {
+    key: 'builders',
+    label: 'Builders',
+    headline: 'Choose the solar structure at contract, not after.',
+    body: [
+      'Solar included in the purchase price and owned by the buyer follows standard appraisal requirements. Solar that is leased, or financed on its own with a repossession right, will not count toward value under Fannie Mae policy.',
+      'Document each system, who owns it and any certifications or efficiency ratings for the home, so the appraiser has the facts the new report asks for.',
+    ],
+    cta: 'See Solar-Ready Homes™',
+    href: 'https://quiqnest.com/solar-ready-homes',
+    bullets: ['Decide ownership at contract', 'Document every energy feature', 'Keep certifications on file', 'Avoid leased systems on new homes'],
   },
 ];
 
-export default function Audiences({ monthsLeft, daysLeft }: { monthsLeft: number; daysLeft: number }) {
+export default function Audiences() {
   const [active, setActive] = useState('buyers');
-  // Build-time value renders the SSR markup; the browser recomputes on mount so
-  // the copy stays correct however long ago the site was last built.
-  const [countdown, setCountdown] = useState(() => countdownLabel(monthsLeft, daysLeft));
-  useEffect(() => {
-    const c = countdownFrom();
-    setCountdown(countdownLabel(c.monthsLeft, c.daysLeft));
-  }, []);
   const a = AUDIENCES.find(x => x.key === active)!;
 
   return (
@@ -65,13 +78,13 @@ export default function Audiences({ monthsLeft, daysLeft }: { monthsLeft: number
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-24 md:py-32">
         <div className="reveal flex items-start justify-between flex-wrap gap-6 mb-12">
           <div>
-            <div className="section-num mb-4">03 / WHO WINS</div>
+            <div className="section-num mb-4">03 / WHAT TO DO NOW</div>
             <h2 className="font-display text-white text-[36px] md:text-[56px] max-w-[20ch]">
-              Three audiences. One mandate. {countdown} left.
+              What each side of the transaction should do now.
             </h2>
           </div>
           <p className="text-[#9A9AA0] max-w-[40ch] text-[15px] leading-relaxed">
-            The structured field hits everyone. The playbook is different for each.
+            The same structured fields reach everyone in the file. What to do about them depends on your seat at the table.
           </p>
         </div>
 
@@ -114,7 +127,7 @@ export default function Audiences({ monthsLeft, daysLeft }: { monthsLeft: number
           </div>
           <div className="md:col-span-5">
             <div className="border-l hairline pl-8 h-full">
-              <div className="eyebrow text-[#5A5A60] mb-5">What you get</div>
+              <div className="eyebrow text-[#5A5A60] mb-5">Checklist</div>
               <ul className="space-y-4">
                 {a.bullets.map((b, i) => (
                   <li key={i} className="flex items-center gap-3 text-[#E8E8EA] text-[15px]">
@@ -124,9 +137,9 @@ export default function Audiences({ monthsLeft, daysLeft }: { monthsLeft: number
                 ))}
               </ul>
               <div className="mt-10 p-5 border hairline">
-                <div className="eyebrow text-[#5A5A60] mb-2">FHA Clear-Title Solar</div>
+                <div className="eyebrow text-[#5A5A60] mb-2">Clear-Title Solar™</div>
                 <div className="text-[#E8E8EA] text-[14.5px] leading-relaxed">
-                  Owned from day one. Financed inside the FHA mortgage at purchase. Installed after closing. No lease. No UCC-1.
+                  Owned solar financed inside the home's purchase mortgage and installed after closing. No lease and no separate solar loan. Subject to program rules, borrower and property eligibility, and lender approval.
                 </div>
               </div>
             </div>

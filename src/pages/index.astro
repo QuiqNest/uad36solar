@@ -9,12 +9,6 @@ import WhyOwned from '../components/WhyOwned.astro';
 import Timeline from '../components/Timeline.astro';
 import FinalCTA from '../components/FinalCTA.tsx';
 import Footer from '../components/Footer.astro';
-
-import { MANDATE, countdownFrom } from '../lib/countdown';
-
-const now = new Date();
-const showToday = now < MANDATE;
-const { daysLeft, monthsLeft } = countdownFrom(now);
 ---
 
 <BaseLayout>
@@ -26,11 +20,11 @@ const { daysLeft, monthsLeft } = countdownFrom(now);
 
   <Nav />
   <Hero />
-  <Categories />
   <Explainer />
-  <Audiences client:visible monthsLeft={monthsLeft} daysLeft={daysLeft} />
+  <Categories />
+  <Audiences client:visible />
   <WhyOwned />
-  <Timeline showToday={showToday} />
-  <FinalCTA client:visible monthsLeft={monthsLeft} daysLeft={daysLeft} />
+  <Timeline />
+  <FinalCTA client:visible />
   <Footer />
 </BaseLayout>

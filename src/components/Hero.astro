@@ -1,5 +1,4 @@
 ---
-import Countdown from './Countdown.tsx';
 import ArrowRight from './icons/ArrowRight.astro';
 ---
 <section id="top" class="relative hero-grad grain overflow-hidden">
@@ -9,50 +8,46 @@ import ArrowRight from './icons/ArrowRight.astro';
     <div class="relative">
       <div class="flex items-center gap-3 mb-7">
         <span class="red-dot"></span>
-        <span class="eyebrow text-[#F01111]">November 2, 2026</span>
+        <span class="eyebrow text-[#F01111]">In effect since November 2, 2026</span>
         <span class="text-[#3A3A3E]">|</span>
         <span class="eyebrow text-[#9A9AA0]">UAD 3.6 mandate</span>
       </div>
       <h1 class="font-display text-white text-[44px] sm:text-[68px] md:text-[96px] lg:text-[112px] max-w-[12ch]">
-        Only owned solar<br />
-        adds value to <span class="text-[#F01111]">a home.</span>
+        UAD 3.6<br />
+        is <span class="text-[#F01111]">here.</span>
       </h1>
-      <p class="text-[#9A9AA0] text-lg md:text-xl mt-7 max-w-[58ch] leading-relaxed">
-        UAD 3.6 changes residential appraisal forever. Here is what it means, and how to win.
+      <p class="text-[#E8E8EA] text-lg md:text-xl mt-7 max-w-[60ch] leading-relaxed">
+        The appraisal data standard for Fannie Mae and Freddie Mac changed on November 2, 2026.
+      </p>
+      <p class="text-[#9A9AA0] text-lg md:text-xl mt-4 max-w-[60ch] leading-relaxed">
+        The redesigned appraisal report now records solar, energy features, ownership and financing as structured data. Here is what that means for appraisals, mortgage transactions and everyone who buys, sells, builds or lends on a home.
       </p>
 
-      <div class="mt-12 md:mt-14">
-        <div class="eyebrow text-[#5A5A60] mb-4">Mandate active in</div>
-        <div aria-live="polite" aria-label="Countdown to UAD 3.6 mandate">
-          <Countdown client:load />
-        </div>
-      </div>
-
       <div class="mt-12 flex flex-wrap items-center gap-4">
-        <a href="https://quiqnest.com/solar-ready-homes" class="pill-btn primary">
-          Run the Power Flip <ArrowRight size={16} />
+        <a href="#explainer" class="pill-btn primary">
+          See what changed <ArrowRight size={16} />
         </a>
-        <a href="#updates" class="text-[#E8E8EA] hover:text-white text-[14px] underline underline-offset-4 decoration-[#3A3A3E] hover:decoration-[#F01111] transition-colors">
-          Get UAD 3.6 updates
+        <a href="#categories" class="text-[#E8E8EA] hover:text-white text-[14px] underline underline-offset-4 decoration-[#3A3A3E] hover:decoration-[#F01111] transition-colors">
+          Understand solar under UAD 3.6
         </a>
       </div>
 
       <div class="mt-20 md:mt-24 grid grid-cols-2 md:grid-cols-4 gap-px bg-[#1A1A1C] border border-[#1A1A1C]">
         <div class="bg-[#050507] p-6">
-          <div class="font-display text-white text-4xl md:text-5xl">3</div>
-          <div class="text-[#9A9AA0] text-[13px] mt-2">solar ownership categories</div>
-        </div>
-        <div class="bg-[#050507] p-6">
           <div class="font-display text-white text-4xl md:text-5xl">1</div>
-          <div class="text-[#9A9AA0] text-[13px] mt-2">rule that decides value</div>
+          <div class="text-[#9A9AA0] text-[13px] mt-2">redesigned report replaces the legacy GSE appraisal forms</div>
         </div>
         <div class="bg-[#050507] p-6">
-          <div class="font-display text-white text-4xl md:text-5xl">0</div>
-          <div class="text-[#9A9AA0] text-[13px] mt-2">narrative overrides</div>
+          <div class="font-display text-white text-4xl md:text-5xl">3</div>
+          <div class="text-[#9A9AA0] text-[13px] mt-2">data points for each solar system: component, ownership, financing</div>
         </div>
         <div class="bg-[#050507] p-6">
-          <div class="font-display text-white text-4xl md:text-5xl">15+</div>
-          <div class="text-[#9A9AA0] text-[13px] mt-2">years since last update</div>
+          <div class="font-display text-white text-4xl md:text-5xl">Nov 2</div>
+          <div class="text-[#9A9AA0] text-[13px] mt-2">2026: UAD 3.6 mandate took effect</div>
+        </div>
+        <div class="bg-[#050507] p-6">
+          <div class="font-display text-white text-4xl md:text-5xl">Jun 28</div>
+          <div class="text-[#9A9AA0] text-[13px] mt-2">2027: UAD 2.6 retired for good</div>
         </div>
       </div>
     </div>

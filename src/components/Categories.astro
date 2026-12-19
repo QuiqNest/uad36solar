@@ -2,55 +2,55 @@
 import CheckIcon from './icons/CheckIcon.astro';
 import XIcon from './icons/XIcon.astro';
 ---
-<section id="categories" class="relative">
+<section id="categories" class="relative border-t hairline">
   <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-24 md:py-32">
     <div class="reveal flex items-start justify-between flex-wrap gap-6 mb-14">
       <div>
-        <div class="section-num mb-4">01 / THE SORT</div>
+        <div class="section-num mb-4">02 / SOLAR UNDER UAD 3.6</div>
         <h2 class="font-display text-white text-[36px] md:text-[56px] max-w-[18ch]">
-          Three boxes. The appraiser picks one.
+          How the appraisal treats solar now.
         </h2>
       </div>
-      <p class="text-[#9A9AA0] max-w-[42ch] text-[15px] leading-relaxed">
-        Section 6 of every appraisal sorts solar into a structured, machine-readable field. The field decides the value. The narrative does not.
+      <p class="text-[#9A9AA0] max-w-[44ch] text-[15px] leading-relaxed">
+        The report records who owns each solar system and how it is financed. Under Fannie Mae's UAD 3.6 policy, that structure decides whether the panels can be considered in the appraised value at all.
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <!-- Card 1: Owned outright (hot) -->
+      <!-- Card 1: Owned (hot) -->
       <div class="reveal card-hot p-7 md:p-8 flex flex-col gap-6 relative">
         <div class="absolute left-0 top-7 bottom-7 accent-bar"></div>
         <div class="flex items-center justify-between">
-          <div class="eyebrow text-[#5A5A60]">01 / Owned outright</div>
-          <div class="font-mono text-[11px] text-[#5A5A60]">SECTION 6</div>
+          <div class="eyebrow text-[#5A5A60]">01 / Owned</div>
+          <div class="font-mono text-[11px] text-[#5A5A60]">OWNERSHIP</div>
         </div>
         <div>
-          <div class="font-display text-white text-[26px] md:text-[30px] leading-tight">Owned outright.</div>
-          <div class="text-[#9A9AA0] mt-3 text-[14.5px] leading-relaxed max-w-[34ch]">
-            The homeowner holds the title to the panels with no encumbrance. The appraiser may assign value. This is the only category that lifts the appraised number.
+          <div class="font-display text-white text-[26px] md:text-[30px] leading-tight">Owned by the homeowner.</div>
+          <div class="text-[#9A9AA0] mt-3 text-[14.5px] leading-relaxed max-w-[36ch]">
+            Paid in cash, included in the purchase price, paid off, or secured by the first mortgage. Standard appraisal requirements apply, and the appraiser considers the panels like any other feature, based on market evidence.
           </div>
         </div>
         <div class="mt-auto pt-6 border-t hairline flex items-center gap-2">
           <CheckIcon size={18} />
-          <div class="font-mono font-semibold tracking-wider text-[13px]" style="color: #F01111;">+ Adds value</div>
+          <div class="font-mono font-semibold tracking-wider text-[13px]" style="color: #F01111;">Can be considered in value</div>
         </div>
       </div>
 
-      <!-- Card 2: Financed UCC-1 (muted) -->
+      <!-- Card 2: Separately financed (muted) -->
       <div class="reveal card p-7 md:p-8 flex flex-col gap-6 relative">
         <div class="flex items-center justify-between">
-          <div class="eyebrow text-[#5A5A60]">02 / Financed (UCC-1)</div>
-          <div class="font-mono text-[11px] text-[#5A5A60]">SECTION 6</div>
+          <div class="eyebrow text-[#5A5A60]">02 / Separately financed</div>
+          <div class="font-mono text-[11px] text-[#5A5A60]">FINANCING</div>
         </div>
         <div>
-          <div class="font-display text-white text-[26px] md:text-[30px] leading-tight">Financed with UCC-1 lien.</div>
-          <div class="text-[#9A9AA0] mt-3 text-[14.5px] leading-relaxed max-w-[34ch]">
-            A solar lender holds a security interest. When the panels are repossessable, which is standard in dealer financing, the structured field locks contributory value to zero.
+          <div class="font-display text-white text-[26px] md:text-[30px] leading-tight">Collateral for a separate loan.</div>
+          <div class="text-[#9A9AA0] mt-3 text-[14.5px] leading-relaxed max-w-[36ch]">
+            The panels secure a solar loan apart from the mortgage. They must not contribute to value unless the documents show they cannot be repossessed on default, for example a UCC fixture filing in the land records with no repossession right.
           </div>
         </div>
         <div class="mt-auto pt-6 border-t hairline flex items-center gap-2">
           <XIcon size={18} />
-          <div class="font-mono font-semibold tracking-wider text-[13px] struck" style="color: #9A9AA0;">Zero value</div>
+          <div class="font-mono font-semibold tracking-wider text-[13px]" style="color: #9A9AA0;">Only if not repossessable</div>
         </div>
       </div>
 
@@ -58,26 +58,29 @@ import XIcon from './icons/XIcon.astro';
       <div class="reveal card p-7 md:p-8 flex flex-col gap-6 relative">
         <div class="flex items-center justify-between">
           <div class="eyebrow text-[#5A5A60]">03 / Leased or PPA</div>
-          <div class="font-mono text-[11px] text-[#5A5A60]">SECTION 6</div>
+          <div class="font-mono text-[11px] text-[#5A5A60]">OWNERSHIP</div>
         </div>
         <div>
-          <div class="font-display text-white text-[26px] md:text-[30px] leading-tight">Leased or PPA.</div>
-          <div class="text-[#9A9AA0] mt-3 text-[14.5px] leading-relaxed max-w-[34ch]">
-            The leasing company owns the panels. The homeowner pays for use or output. The structured field locks contributory value to zero.
+          <div class="font-display text-white text-[26px] md:text-[30px] leading-tight">Owned by a third party.</div>
+          <div class="text-[#9A9AA0] mt-3 text-[14.5px] leading-relaxed max-w-[36ch]">
+            A solar company owns the panels under a lease or power purchase agreement. They are treated as personal property, and their value cannot be included in the appraised value of the home.
           </div>
         </div>
         <div class="mt-auto pt-6 border-t hairline flex items-center gap-2">
           <XIcon size={18} />
-          <div class="font-mono font-semibold tracking-wider text-[13px] struck" style="color: #9A9AA0;">Zero value</div>
+          <div class="font-mono font-semibold tracking-wider text-[13px] struck" style="color: #9A9AA0;">Not included in value</div>
         </div>
       </div>
     </div>
 
     <div class="mt-14 flex items-start gap-4">
       <div class="accent-bar self-stretch" style="min-height: 36px;"></div>
-      <p class="italic text-[#F01111] text-2xl md:text-3xl font-medium leading-snug max-w-[26ch]">
-        If the bank can take it back, it cannot add value to the home.
+      <p class="italic text-[#F01111] text-2xl md:text-3xl font-medium leading-snug max-w-[30ch]">
+        If a lender or a solar company can take the panels back, they cannot count toward the home's value.
       </p>
     </div>
+    <p class="mt-8 text-[#5A5A60] text-[13px] leading-relaxed max-w-[80ch]">
+      Source: Fannie Mae Selling Guide, UAD 3.6 Policy Supplement, Properties with Solar Panels and Energy-Efficient and Green Features. If ownership of the panels is unclear and documentation is insufficient, no value may be attributed to them. Freddie Mac and government-insured programs such as FHA set their own guidelines.
+    </p>
   </div>
 </section>

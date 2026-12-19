@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { countdownFrom, countdownLabel } from '../lib/countdown';
+import { useState } from 'react';
 
 const ArrowRight = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -7,17 +6,10 @@ const ArrowRight = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
-export default function FinalCTA({ monthsLeft, daysLeft }: { monthsLeft: number; daysLeft: number }) {
+export default function FinalCTA() {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
-  // Build-time value renders the SSR markup; the browser recomputes on mount so
-  // the copy stays correct however long ago the site was last built.
-  const [countdown, setCountdown] = useState(() => countdownLabel(monthsLeft, daysLeft));
-  useEffect(() => {
-    const c = countdownFrom();
-    setCountdown(countdownLabel(c.monthsLeft, c.daysLeft));
-  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,10 +42,10 @@ export default function FinalCTA({ monthsLeft, daysLeft }: { monthsLeft: number;
         <div className="reveal">
           <div className="section-num mb-6">06 / THE NEXT MOVE</div>
           <h2 className="font-display text-white text-[44px] sm:text-[68px] md:text-[96px] leading-[0.95] max-w-[14ch]">
-            {countdown} until the rules change.
+            The appraisal now asks who owns the solar.
           </h2>
           <p className="text-[#9A9AA0] text-lg md:text-xl mt-7 max-w-[58ch] leading-relaxed">
-            Run the Power Flip on any address. Before the tour. Before the offer. Before November 2.
+            Run the Power Flip on any address to see a home's solar potential and monthly cost before the tour. Then settle ownership and documents before the appraisal is ordered.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -65,9 +57,9 @@ export default function FinalCTA({ monthsLeft, daysLeft }: { monthsLeft: number;
 
           <div className="mt-16 border-t hairline pt-10 grid md:grid-cols-2 gap-10">
             <div>
-              <div className="eyebrow text-[#F01111] mb-3">UAD 3.6 mandate updates</div>
+              <div className="eyebrow text-[#F01111] mb-3">UAD 3.6 updates</div>
               <p className="text-[#9A9AA0] text-[15px] max-w-[42ch] leading-relaxed">
-                Short, factual notes on UAD 3.6 implementation. No marketing. Sent only when something material moves.
+                Short, factual notes on UAD 3.6 policy and practice, including solar and energy features. No marketing. Sent only when something material moves.
               </p>
             </div>
             <div>
